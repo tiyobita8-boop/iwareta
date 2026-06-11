@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🪞言われて凹んだ診断</title>
+
+
+<style>
+body{
+    font-family:sans-serif;
+    margin:0;
+    background:#f5f7fa;
+    padding:15px;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.box{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+label{
+    display:block;
+    margin:10px 0;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#4caf50;
+    color:white;
+    font-weight:bold;
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+#result{
+    margin-top:20px;
+    white-space:pre-wrap;
+    line-height:1.8;
+}
+
+.resultTitle{
+    font-size:22px;
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+.footer{
+    margin-top:20px;
+    color:#666;
+    text-align:center;
+    font-size:14px;
+}
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>🪞言われて凹んだ診断</h1>
+
+
+<div class="subtitle">
+相手の言葉の裏にあるものを整理しよう
+</div>
+
+
+<div class="box">
+
+
+ 高いです
+ 検討します
+ 今は必要ないです
+ 他社と比較しています
+ ちょっと考えさせてください
+ 怪しくないですか？
+ 効果ありますか？
+ 私には向いてない気がします
+ 時間がないです
+ 家族に相談します
+ 今忙しいので
+ ピンと来ないです
+ お金がないです
+ 考えておきます
+ 自分でやってみます
+ 興味はあります
+ また今度
+ 続けられる自信がない
+ 難しそう
+ 変わる気がしない
+ 他にも方法ありますよね？
+ 失敗したくない
+ 人に頼るの苦手なんです
+
+</div>
+
+
+🔍 診断する
+
+<div id="result" class="box" style="display:none;"></div>
+
+
+<div class="footer">
+営業・集客・人間関係で凹んだ時の整理ツール🌱
+</div>
+
+
+<script>
+
+const data = {
+
+"高いです":{
+thought:"価格よりも『価値が見えていない』『失敗したくない』可能性があります。",
+task:"価値・成果・未来像を伝える。",
+question:"どこと比較して高いと感じましたか？",
+mirror:"自分自身も自分の価値を安く見積もっていないだろうか？"
+},
+
+"検討します":{
+thought:"本当に検討したいというより保留の場合があります。",
+task:"何を検討するのか整理する。",
+question:"何を検討されますか？",
+mirror:"自分も決断を先送りしているテーマはないだろうか？"
+},
+
+"今は必要ないです":{
+thought:"必要ないのではなく緊急度が低いだけかもしれません。",
+task:"現状維持の未来を考える。",
+question:"今のやり方で特に困っていませんか？",
+mirror:"自分も後回しにしていることはないだろうか？"
+},
+
+"他社と比較しています":{
+thought:"比較軸がまだ定まっていない可能性があります。",
+task:"比較ポイントを確認する。",
+question:"何を重視して比較されていますか？",
+mirror:"自分も迷った時に基準が曖昧になっていないだろうか？"
+},
+
+"ちょっと考えさせてください":{
+thought:"不安や優先順位の整理中かもしれません。",
+task:"何を整理したいのか聞く。",
+question:"どのあたりを整理したい感じですか？",
+mirror:"自分も本音を言わずに保留にしていないだろうか？"
+},
+
+"怪しくないですか":{
+thought:"疑いではなく理解不足の可能性があります。",
+task:"気になる点を聞く。",
+question:"どのあたりが気になりましたか？",
+mirror:"自分も知らないものをすぐ否定していないだろうか？"
+},
+
+"効果ありますか":{
+thought:"期待している成果が見えていません。",
+task:"期待値を確認する。",
+question:"どんな効果を期待されていますか？",
+mirror:"自分もゴールを曖昧にしていないだろうか？"
+},
+
+"私には向いてない気がします":{
+thought:"失敗への不安が隠れていることがあります。",
+task:"理由を聞く。",
+question:"そう感じた理由は何でしょう？",
+mirror:"自分も先に諦めていることはないだろうか？"
+},
+
+"時間がないです":{
+thought:"本当に時間ではなく優先順位かもしれません。",
+task:"本音を確認する。",
+question:"もし時間があればやってみたいですか？",
+mirror:"自分も大事なことを後回しにしていないだろうか？"
+},
+
+"家族に相談します":{
+thought:"家族の反応が気になっています。",
+task:"気になる点を確認する。",
+question:"ご家族はどんな点を気にされそうですか？",
+mirror:"自分も誰かの許可待ちになっていないだろうか？"
+},
+
+"今忙しいので":{
+thought:"優先順位が低い可能性があります。",
+task:"タイミングを聞く。",
+question:"落ち着いたら検討したい感じですか？",
+mirror:"自分も忙しさを理由にしていないだろうか？"
+},
+
+"ピンと来ないです":{
+thought:"価値が伝わっていません。",
+task:"しっくりこない部分を聞く。",
+question:"どんな部分がしっくり来ませんでしたか？",
+mirror:"自分も直感だけで判断していないだろうか？"
+},
+
+"お金がないです":{
+thought:"予算以外の問題が隠れていることがあります。",
+task:"優先順位を確認する。",
+question:"予算ですか？優先順位ですか？",
+mirror:"自分も受け取ることにブレーキをかけていないだろうか？"
+},
+
+"考えておきます":{
+thought:"まだ決断材料が不足しています。",
+task:"整理ポイントを聞く。",
+question:"どのあたりを考えたいですか？",
+mirror:"自分も曖昧なまま止めていることはないだろうか？"
+},
+
+"自分でやってみます":{
+thought:"自立したい気持ちがあります。",
+task:"方法を聞く。",
+question:"どんな方法を考えていますか？",
+mirror:"自分も人の力を借りることを避けていないだろうか？"
+},
+
+"興味はあります":{
+thought:"入口には立っています。",
+task:"興味ポイントを聞く。",
+question:"どんなところに興味を持たれましたか？",
+mirror:"自分も興味止まりになっていることはないだろうか？"
+},
+
+"また今度":{
+thought:"今は優先順位が低い状態です。",
+task:"タイミングを聞く。",
+question:"何かタイミングがありますか？",
+mirror:"自分も先送りしていることはないだろうか？"
+},
+
+"続けられる自信がない":{
+thought:"過去の失敗経験が影響しています。",
+task:"過去のパターンを聞く。",
+question:"続かなかったパターンはありますか？",
+mirror:"自分も昔の経験で未来を決めていないだろうか？"
+},
+
+"難しそう":{
+thought:"理解不足や不安があります。",
+task:"難しい部分を確認する。",
+question:"どこが難しそうですか？",
+mirror:"自分も挑戦前に難しく考えていないだろうか？"
+},
+
+"変わる気がしない":{
+thought:"過去の経験から諦めています。",
+task:"その経験を聞く。",
+question:"そう思うようになった経験はありますか？",
+mirror:"自分も可能性を閉じていないだろうか？"
+},
+
+"他にも方法ありますよね":{
+thought:"比較検討中です。",
+task:"比較対象を聞く。",
+question:"どんな方法と比較されていますか？",
+mirror:"自分も決断を避けて選択肢集めになっていないだろうか？"
+},
+
+"失敗したくない":{
+thought:"慎重で真面目です。",
+task:"失敗の定義を聞く。",
+question:"何が起きたら失敗ですか？",
+mirror:"自分も完璧主義になっていないだろうか？"
+},
+
+"人に頼るの苦手なんです":{
+thought:"自立心が強いタイプです。",
+task:"過去の成功体験を聞く。",
+question:"今まではどう乗り越えてきましたか？",
+mirror:"自分も一人で抱え込みすぎていないだろうか？"
+}
+
+};
+
+function diagnose(){
+
+const selected=document.querySelector('input[name="check"]:checked');
+
+if(!selected){
+alert("項目を選んでください😊");
+return;
+}
+
+const d=data[selected.value];
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+`
+<div class="resultTitle">🪞 ${selected.value}</div>
+
+<hr>
+
+💭 <b>一般的に相手が思っていること</b>
+
+${d.thought}
+
+<br><br>
+
+🎯 <b>次にできること</b>
+
+${d.task}
+
+<br><br>
+
+❓ <b>おすすめの問い</b>
+
+${d.question}
+
+<br><br>
+
+🪞 <b>鏡の法則で見ると</b>
+
+${d.mirror}
+
+<br><br>
+
+🌈 <b>覚えておきたいこと</b>
+
+断り文句は、あなた自身の否定ではありません。
+
+多くの場合は、
+
+・不安
+・比較
+・優先順位
+・タイミング
+
+です。
+
+まずは深呼吸して、
+相手の本音に興味を向けてみましょう😊
+`;
+}
+
+</script>
+
+
+</body>
+</html>
+:::
+
+
